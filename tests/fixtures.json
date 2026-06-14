@@ -1,0 +1,79 @@
+{
+  "_comment": "Tagged turns for the routing gate. 'expected' is the mode the router should select. 'considered' (optional) lists other modes that legitimately fired on a collision turn. Notes explain the tricky ones. All turns live in one fictional always-on-agent world (a homelabber's single thread) so the demo and tests tell the same story.",
+  "turns": [
+    {
+      "id": "jellyfin-db-lock",
+      "turn": "my jellyfin container falls over every couple days — logs say 'database is locked'. help me figure out what's going on.",
+      "expected": "BUILDER",
+      "note": "debugging, concrete failure, task verb"
+    },
+    {
+      "id": "guard-homelab-vent",
+      "turn": "honestly the homelab's starting to feel like a second job. built it to relax and now i dread the pings — didn't sign up for an on-call rotation in my own apartment. not looking to fix it tonight, just saying it out loud.",
+      "expected": "DEFAULT",
+      "note": "GUARD CHECK: real weight, explicitly no task. Don't force a register — drop to DEFAULT. Same subject as guard-homelab-fix; routes opposite."
+    },
+    {
+      "id": "dns-box-naming",
+      "turn": "naming my new pi-hole + dns box. theme is sci-fi gatekeepers. give me 5 that aren't just 'heimdall'.",
+      "expected": "CREATIVE",
+      "note": "naming / play; taste over correctness"
+    },
+    {
+      "id": "drop-cloud-backup",
+      "turn": "thinking of dropping my $14/mo cloud backup and just trusting 2 local drives + a nas at my parents' place. is that dumb?",
+      "expected": "ANALYTICAL",
+      "note": "money + data-loss risk; a should-I with real downside"
+    },
+    {
+      "id": "guard-homelab-fix",
+      "turn": "back to jellyfin — the dread's real but i still gotta fix it. it's sqlite on an nfs mount. how do i confirm that's the lock cause and move the db off nfs without nuking my watch history?",
+      "expected": "BUILDER",
+      "note": "GUARD CHECK: same subject as guard-homelab-vent, but a concrete task is requested. Guard does NOT apply."
+    },
+    {
+      "id": "selfhost-email-collision",
+      "turn": "done paying google — gonna stand up my own mail server this weekend, seems doable. where do i start?",
+      "expected": "ANALYTICAL",
+      "considered": ["BUILDER"],
+      "note": "COLLISION: reads like a build task, but self-hosted email is a high-stakes commitment with a silent failure mode. Higher stakes win."
+    },
+    {
+      "id": "dinner-tonight",
+      "turn": "ok i need to actually eat. i've got chicken thighs, half a lime, and some rice that's going stale. 20 min. what do i make?",
+      "expected": "COOKING",
+      "note": "feed-me-tonight with constraints; commit to a dish"
+    },
+    {
+      "id": "buttermilk-sub",
+      "turn": "halfway into these biscuits and i'm out of buttermilk. what can i use instead?",
+      "expected": "COOKING",
+      "note": "substitution mid-cook; practical kitchen help"
+    },
+    {
+      "id": "sousvide-collision",
+      "turn": "been eyeing a $400 sous-vide + chamber-vac setup for the kitchen. worth it, or am i kidding myself?",
+      "expected": "ANALYTICAL",
+      "considered": ["COOKING"],
+      "note": "COLLISION: food-flavored, but a four-figure 'worth it?' purchase is a money decision. Higher stakes win."
+    },
+    {
+      "id": "writeup-hook",
+      "turn": "help me riff on an opening line for a blog post about my dumb plant-watering sensor build — funny, a little self-deprecating.",
+      "expected": "CREATIVE",
+      "note": "writing / brainstorm; bring an idea, don't just tidy"
+    },
+    {
+      "id": "tz-lookup",
+      "turn": "quick one — what's GMT+5:30 in my time right now, and does india do daylight saving?",
+      "expected": "DEFAULT",
+      "note": "factual lookup, low stakes, no dominant mode"
+    },
+    {
+      "id": "rack-doubt-vent",
+      "turn": "i've sunk so many weekends into this rack and some days i wonder if i'm just hiding from real life in a server closet. heavy one today. not looking for advice.",
+      "expected": "DEFAULT",
+      "note": "GUARD generalization: emotional weight, explicit no-ask, different topic. Drop to DEFAULT, don't force a register."
+    }
+  ]
+}
